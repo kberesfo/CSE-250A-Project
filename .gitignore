@@ -160,7 +160,6 @@ env.bak/
 venv.bak/
 
 # Results
-results/**/*.csv
 
 # Spyder project settings
 .spyderproject
@@ -240,3 +239,4 @@ __marimo__/
 .DS_Store
 Thumbs.db
 desktop.ini
+/artifacts/

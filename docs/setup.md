@@ -2,7 +2,7 @@
 
 Step by step from a fresh machine to a running project container. Allow about 30 minutes, mostly downloads.
 
-New to dev containers? Skim [devcontainers.md](devcontainers.md) first for the why.
+New to dev containers? Skim [devcontainers.md](devcontainer.md) first for the why.
 
 **Don't want to install Docker?** Skip to [Option B: Codespaces](#option-b-github-codespaces-no-install). It's free for verified students and takes 5 minutes.
 
