@@ -111,7 +111,7 @@ git switch main && git pull
 
 - Name them with a number prefix and your initials if it's personal exploration: `03_kb_hmm_states.ipynb`.
 - Don't edit someone else's notebook in your PR. Copy it or ask them first. Notebook merge conflicts are painful.
-- Outputs are stripped on commit. Save any figure you want to keep to `figures/` with `fig.savefig(...)`.
+- Outputs are stripped on commit. Save any figure you want to keep to `results/figures/` with `fig.savefig(...)`.
 
 ## Dependencies
 

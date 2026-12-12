@@ -35,7 +35,7 @@ Download the NeurIPS style file (from the NeurIPS site or its Overleaf template)
 ## Conventions
 
 - **Draft notes:** `\todo{...}` renders in red. Search for `\todo` before submitting.
-- **Figures:** save from code to the repo's `figures/` folder, then `\includegraphics{name.png}`. The path is already set.
+- **Figures:** save from code to the repo's `results/figures/` folder, then `\includegraphics{name.png}`. The path is already set.
 - **Citations:** add entries to `references.bib`; cite with `\citep{key}` or `\citet{key}`. Remove `\nocite{*}` from `main.tex` once sections cite their sources.
 - **Cross-references:** `\label{fig:x}` + `\cref{fig:x}` gives "Figure 1" automatically.
 - **Page limit (report):** 7 pages for Sections 1–6. References and appendix are extra.

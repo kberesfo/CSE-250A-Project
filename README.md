@@ -43,13 +43,17 @@ CSE-250A-Project/
 ├── configs/                  # experiment configs (later)
 ├── data/                     # committed datasets
 ├── docs/                     # decisions.md and other write-ups
-├── figures/                  # generated plots for the report, mirrors notebooks/
 ├── notebooks/
 │   ├── phase1/ … phase3b/    # eval.ipynb: one network, evaluated ([Exp] issues)
 │   ├── studies/              # evidence for design decisions (cited in docs/decisions.md)
 │   ├── eda/                  # exploration
 │   └── dev/                  # explainers and usage examples
-├── results/                  # generated reports and tables, mirrors notebooks/ (rebuilt with `make`)
+├── results/                  # committed outputs, rebuilt with `make reports`
+│   ├── reports/<group>/      # HTML exports of notebooks (index.html at reports/)
+│   ├── figures/<group>/      # plots used in the report
+│   ├── tables/<group>/       # small aggregate tables
+│   └── metrics.json          # headline numbers
+├── artifacts/                # run outputs, gitignored
 ├── scripts/                  # one-off utilities
 ├── src/cse250a/              # all reusable code
 │   ├── cli.py                # experiment runner (`uv run cse250a`)
@@ -59,7 +63,7 @@ CSE-250A-Project/
 │       ├── data/             # loading, discretizing, blocked splits
 │       ├── eval/             # metrics, correlation, concentration, latent-state checks
 │       └── models/           # Model base class, baselines, DiscreteBN, LayeredBN
-├── Makefile                  # clean notebook runs → results/
+├── Makefile                  # make reports → results/reports/
 ├── pyproject.toml
 └── uv.lock
 ```
@@ -87,7 +91,7 @@ Every value has a default. Override any of them with an environment variable or 
 |---|---|
 | `DATA_DIR` | `<repo>/data` |
 | `RESULTS_DIR` | `<repo>/results` |
-| `FIGURES_DIR` | `<repo>/figures` |
+| `FIGURES_DIR` | `<repo>/results/figures` |
 | `SEED` | `0` |
 
 ```bash
@@ -120,7 +124,7 @@ from cse250a.modules.config import config
 `autoreload` picks up edits to `src/` without restarting the kernel.
 
 - **Where a notebook goes:** a network run is `notebooks/<phase>/eval.ipynb`; evidence for a design decision goes in `notebooks/studies/`; exploration in `eda/`; explainers and examples in `dev/`. Inside `eda/` and `dev/`, use a number prefix: `01_explore.ipynb`.
-- Outputs are stripped automatically on commit by `nbstripout`, so diffs stay readable. Save figures to `figures/<group>/` and tables to `results/<group>/`, where `<group>` is the notebook's folder.
+- Outputs are stripped automatically on commit by `nbstripout`, so diffs stay readable. Save figures to `results/figures/<group>/` and tables to `results/<group>/`, where `<group>` is the notebook's folder.
 - Progress bars: `from tqdm.auto import tqdm`.
 
 ### Clean runs and viewing results

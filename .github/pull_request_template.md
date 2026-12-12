@@ -10,7 +10,7 @@ Closes #
 <!-- Command or notebook a reviewer can run, e.g. `uv run cse250a run --model hmm --seed 0` -->
 
 ## Results
-<!-- Optional. Key numbers, figures (figures/...), or results/ folder name. -->
+<!-- Optional. Key numbers, figures (results/figures/...), or results/ folder name. -->
 
 ## Sources & AI use
 <!-- Required by the course. Write "None" if nothing applies. -->
