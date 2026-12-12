@@ -10,3 +10,5 @@
 *.toc
 # Built PDFs (submit via Gradescope; rebuild locally or on Overleaf)
 *.pdf
+!report/report.pdf
+!proposal/proposal.pdf
