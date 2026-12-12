@@ -1,0 +1,7 @@
+{
+  "headline": [
+    {"label": "CO MAE (test, lower is better)", "value": 0.601, "baseline": 0.945, "unit": "mg/m³"},
+    {"label": "NOx MAE (test, lower is better)", "value": 99.9, "baseline": 146.5, "unit": "ppb"},
+    {"label": "NO2 MAE (test, lower is better)", "value": 25.6, "baseline": 31.3, "unit": "µg/m³"}
+  ]
+}

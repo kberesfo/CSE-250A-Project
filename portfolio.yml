@@ -1,0 +1,15 @@
+title: Air quality from noisy sensors
+summary: Bayesian network with EM and an HMM extension that estimates true pollution levels from noisy, drifting low-cost sensors.
+type: graduate
+tags: [python, bayesian-networks, em, hmm, probabilistic-inference]
+order: 10
+docs:
+  - docs/decisions.md
+notebooks:
+  - notebooks/final/eval.ipynb
+  - notebooks/phase3b/eval.ipynb
+  - notebooks/studies/cross_sensitivity.ipynb
+report: docs/paper/report/report.pdf
+code:
+  - src/cse250a/modules/models/bn.py
+  - src/cse250a/modules/core/messages.py
