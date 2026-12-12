@@ -86,7 +86,7 @@ Usage is counted in *core*-hours, so the default 2-core machine uses 2 per hour.
 
 ## First-time setup
 
-See the step-by-step **[Setup Guide](SETUP.md)**. It covers installing Docker on each OS, opening the container, and verifying it works.
+See the step-by-step **[Setup Guide](setup.md)**. It covers installing Docker on each OS, opening the container, and verifying it works.
 
 ## Daily use
 
