@@ -91,6 +91,7 @@ Every value has a default. Override any of them with an environment variable or 
 |---|---|
 | `DATA_DIR` | `<repo>/data` |
 | `RESULTS_DIR` | `<repo>/results` |
+| `ARTIFACTS_DIR` | `<repo>/artifacts` (gitignored) |
 | `FIGURES_DIR` | `<repo>/results/figures` |
 | `SEED` | `0` |
 
@@ -124,12 +125,12 @@ from cse250a.modules.config import config
 `autoreload` picks up edits to `src/` without restarting the kernel.
 
 - **Where a notebook goes:** a network run is `notebooks/<phase>/eval.ipynb`; evidence for a design decision goes in `notebooks/studies/`; exploration in `eda/`; explainers and examples in `dev/`. Inside `eda/` and `dev/`, use a number prefix: `01_explore.ipynb`.
-- Outputs are stripped automatically on commit by `nbstripout`, so diffs stay readable. Save figures to `results/figures/<group>/` and tables to `results/<group>/`, where `<group>` is the notebook's folder.
+- Outputs are stripped automatically on commit by `nbstripout`, so diffs stay readable. Save figures to `results/figures/<group>/` and cached tables to `artifacts/<group>/`, where `<group>` is the notebook's folder.
 - Progress bars: `from tqdm.auto import tqdm`.
 
 ### Clean runs and viewing results
 
-The `Makefile` runs each phase and study notebook on a fresh kernel and saves it as HTML in `results/<group>/<name>.html`. A report is rebuilt only when its notebook or something in `src/` has changed.
+The `Makefile` runs each phase and study notebook on a fresh kernel and saves it as HTML in `results/reports/<group>/<name>.html`. A report is rebuilt only when its notebook or something in `src/` has changed.
 
 ```bash
 make              # every phase and study notebook
