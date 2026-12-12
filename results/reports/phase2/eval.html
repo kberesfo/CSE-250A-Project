@@ -7848,7 +7848,7 @@ W = (T, RH) ──► every sensor
 <li>Test set (chosen configuration, once)</li>
 </ol>
 <p>The standard concentration evaluation is added separately (shared helpers in <code>src/cse250a/modules/eval/</code>). Section 6 keeps what it needs: a long-format concentration table and the per-split estimates.</p>
-<p><strong>Outputs:</strong> tables in <code>results/phase2/</code> (the grid is <code>results/phase2/grid.csv</code>, the hand-off table <code>results/phase2/concentration_grid.csv</code>), images in <code>figures/phase2/</code>.</p>
+<p><strong>Outputs:</strong> tables in <code>artifacts/phase2/</code> (the grid is <code>artifacts/phase2/grid.csv</code>, the hand-off table <code>artifacts/phase2/concentration_grid.csv</code>), images in <code>results/figures/phase2/</code>.</p>
 </div>
 </div>
 </div>
@@ -8514,7 +8514,7 @@ W = (T, RH) ──► every sensor
 <span class="n">metrics</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"n"</span><span class="p">,</span> <span class="s2">"mean_log_likelihood"</span><span class="p">,</span> <span class="s2">"ECE"</span><span class="p">,</span> <span class="s2">"MAE"</span><span class="p">,</span> <span class="s2">"RMSE"</span><span class="p">,</span> <span class="s2">"floor_MAE"</span><span class="p">,</span> <span class="s2">"floor_RMSE"</span><span class="p">]</span>
 <span class="n">model_names</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"layered_bn"</span><span class="p">:</span> <span class="s2">"BN"</span><span class="p">,</span> <span class="s2">"hour_baseline"</span><span class="p">:</span> <span class="s2">"HourOnlyBaseline"</span><span class="p">}</span>
 <span class="n">units</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"CO"</span><span class="p">:</span> <span class="s2">"mg/m³"</span><span class="p">,</span> <span class="s2">"NOx"</span><span class="p">:</span> <span class="s2">"ppb"</span><span class="p">,</span> <span class="s2">"NO2"</span><span class="p">:</span> <span class="s2">"µg/m³"</span><span class="p">}</span>
-<span class="n">FIG</span> <span class="o">=</span> <span class="s2">"phase2"</span>  <span class="c1"># images go to figures/phase2/, tables to results/phase2/</span>
+<span class="n">FIG</span> <span class="o">=</span> <span class="s2">"phase2"</span>  <span class="c1"># images go to results/figures/phase2/, tables to artifacts/phase2/</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">short</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
@@ -8616,7 +8616,7 @@ W = (T, RH) ──► every sensor
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="6.-Grid:-bins-%C3%97-seed">6. Grid: bins × seed<a class="anchor-link" href="#6.-Grid:-bins-%C3%97-seed">¶</a></h2><p>bins ∈ {3, 5} × seed ∈ {0, 1, 2} → 6 runs, the same grid as Phase 3a. Each run fits <strong>one</strong> BN (EM, <code>max_iter=100</code>) and answers every gas from it, and fits <code>HourOnlyBaseline</code> on the same split and bins. Every <code>predict_proba</code> is kept in <code>posteriors</code>, so later sections reuse it instead of predicting again.</p>
-<p>For the shared concentration evaluation, each split also keeps the val concentration estimates (<code>splits[(bins, seed)]["estimates"]</code>, one column per gas for <code>BN</code> and <code>HourOnlyBaseline</code>) next to <code>val_raw</code>, <code>c_bar</code> and the <code>discretizer</code>, and <code>results/phase2/concentration_grid.csv</code> has one row per (bins, seed, gas, model) with <code>n</code>, <code>MAE</code> and <code>RMSE</code>, where model is <code>BN</code>, <code>HourOnlyBaseline</code> or <code>resolution_floor</code>.</p>
+<p>For the shared concentration evaluation, each split also keeps the val concentration estimates (<code>splits[(bins, seed)]["estimates"]</code>, one column per gas for <code>BN</code> and <code>HourOnlyBaseline</code>) next to <code>val_raw</code>, <code>c_bar</code> and the <code>discretizer</code>, and <code>artifacts/phase2/concentration_grid.csv</code> has one row per (bins, seed, gas, model) with <code>n</code>, <code>MAE</code> and <code>RMSE</code>, where model is <code>BN</code>, <code>HourOnlyBaseline</code> or <code>resolution_floor</code>.</p>
 </div>
 </div>
 </div>
@@ -8706,21 +8706,21 @@ W = (T, RH) ──► every sensor
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>bins=5 seed=0: 8 iterations, converged: True, monotone: True, 6s
+<pre>bins=5 seed=0: 8 iterations, converged: True, monotone: True, 9s
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>bins=5 seed=1: 6 iterations, converged: True, monotone: True, 4s
+<pre>bins=5 seed=1: 6 iterations, converged: True, monotone: True, 7s
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>bins=5 seed=2: 7 iterations, converged: True, monotone: True, 5s
+<pre>bins=5 seed=2: 7 iterations, converged: True, monotone: True, 7s
 </pre>
 </div>
 </div>

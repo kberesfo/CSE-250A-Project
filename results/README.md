@@ -1,3 +1,0 @@
-## Results
-
-On held-out test weeks the final network (Phase 3b) beats the hour-of-day baseline on every gas. It removes 37%, 32% and 18% of the baseline's CO, NOx and NO2 error (CO MAE 0.601 vs 0.945 mg/m³) and closes 87% of the gap to the bin-resolution floor for CO. Full write-up: [report.pdf](docs/paper/report/report.pdf). Notebook reports: [results/reports/index.html](results/reports/index.html), rebuilt with `make reports`.

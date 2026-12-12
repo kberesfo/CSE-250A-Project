@@ -12,4 +12,3 @@ notebooks:
 report: docs/paper/report/report.pdf
 code:
   - src/cse250a/modules/models/bn.py
-  - src/cse250a/modules/core/messages.py
