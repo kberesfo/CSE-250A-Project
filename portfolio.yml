@@ -5,11 +5,15 @@ course: CSE 250A
 tags: [python, bayesian-networks, em, hmm, probabilistic-models]
 order: 10
 docs:
-  - docs/decisions.md
+  - docs/roadmap.md
 notebooks:
   - notebooks/final/eval.ipynb
+  - notebooks/phase1/eval.ipynb
   - notebooks/phase3b/eval.ipynb
   - notebooks/studies/cross_sensitivity.ipynb
-report: docs/paper/report/report.pdf
+reports:
+  - docs/project-spec.pdf
+  - docs/paper/proposal/proposal.pdf
+  - docs/paper/report/report.pdf
 code:
   - src/cse250a/modules/models/bn.py
