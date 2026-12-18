@@ -12,8 +12,13 @@ notebooks:
   - notebooks/phase3b/eval.ipynb
   - notebooks/studies/cross_sensitivity.ipynb
 reports:
-  - docs/project-spec.pdf
-  - docs/paper/proposal/proposal.pdf
-  - docs/paper/report/report.pdf
+  - path: docs/project-spec.pdf
+    title: Project Specifications
+  - path: docs/paper/proposal/proposal.pdf
+    title: Project Proposal
+    description: Plan to estimate hourly air quality from low-cost sensor readings with a Bayesian network built up in phases, from MLE to EM over hidden gas levels to an HMM over time.
+  - path: docs/paper/report/report.pdf
+    title: Final Report
+    description: Estimating air quality from noisy sensor readings with a Bayesian network trained by EM.
 code:
   - src/cse250a/modules/models/bn.py
